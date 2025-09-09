@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="http://tempuri.org/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="InsertDefaultItem">
+        <s:complexType />
+      </s:element>
+      <s:element name="InsertDefaultItemResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertDefaultItemResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="InsertDefaultItemSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertDefaultItem" />
+  </wsdl:message>
+  <wsdl:message name="InsertDefaultItemSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertDefaultItemResponse" />
+  </wsdl:message>
+  <wsdl:portType name="dbWebServiceSoap">
+    <wsdl:operation name="InsertDefaultItem">
+      <wsdl:input message="tns:InsertDefaultItemSoapIn" />
+      <wsdl:output message="tns:InsertDefaultItemSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="dbWebServiceSoap" type="tns:dbWebServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="InsertDefaultItem">
+      <soap:operation soapAction="http://tempuri.org/InsertDefaultItem" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="dbWebServiceSoap12" type="tns:dbWebServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="InsertDefaultItem">
+      <soap12:operation soapAction="http://tempuri.org/InsertDefaultItem" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="dbWebService">
+    <wsdl:port name="dbWebServiceSoap" binding="tns:dbWebServiceSoap">
+      <soap:address location="http://localhost:54972/dbWebService.asmx" />
+    </wsdl:port>
+    <wsdl:port name="dbWebServiceSoap12" binding="tns:dbWebServiceSoap12">
+      <soap12:address location="http://localhost:54972/dbWebService.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
